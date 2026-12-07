@@ -1,0 +1,1009 @@
+﻿[gd_scene load_steps=35 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://themes/vespera_theme.tres" id="2_theme"]
+[ext_resource type="FontVariation" path="res://themes/manrope_regular.tres" id="3_regular"]
+[ext_resource type="FontVariation" path="res://themes/manrope_semibold.tres" id="4_semibold"]
+[ext_resource type="FontVariation" path="res://themes/cinzel_medium.tres" id="5_cinzel"]
+[ext_resource type="FontVariation" path="res://themes/cinzel_semibold.tres" id="6_cinzel_bold"]
+[ext_resource type="PackedScene" path="res://scenes/components/modal.tscn" id="7_modal"]
+[ext_resource type="Script" path="res://scripts/moon.gd" id="8_moon"]
+[ext_resource type="Texture2D" path="res://assets/derived/icons/people.png" id="9_people"]
+[ext_resource type="Texture2D" path="res://assets/derived/icons/sparkle.png" id="10_sparkle"]
+[ext_resource type="Texture2D" path="res://assets/derived/icons/briefcase.png" id="11_briefcase"]
+[ext_resource type="Texture2D" path="res://assets/derived/icons/home.png" id="12_home"]
+[ext_resource type="Texture2D" path="res://assets/Icon Assets for UI/Portal.png" id="13_portal"]
+[ext_resource type="Script" path="res://scripts/portal_button.gd" id="14_portal"]
+[ext_resource type="PackedScene" path="res://scenes/components/city_emblem.tscn" id="15_emblem"]
+[ext_resource type="Texture2D" path="res://assets/derived/icons/menu.svg" id="16_menu"]
+[ext_resource type="Texture2D" path="res://assets/derived/icons/rift.svg" id="17_rift"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glass"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.045, 0.006, 0.03, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.97, 0.72, 0.84, 0.44)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.28)
+shadow_size = 18
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_emblem"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+bg_color = Color(0.045, 0.006, 0.03, 0.76)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.97, 0.72, 0.84, 0.34)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.2)
+shadow_size = 20
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_button"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.065, 0.009, 0.04, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.97, 0.72, 0.84, 0.48)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 14
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_button_hover"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.25, 0.027, 0.13, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.91, 0.62)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.85, 0.16, 0.44, 0.2)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_button_pressed"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.36, 0.035, 0.18, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.86, 0.93, 0.74)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.93, 0.52)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_panel"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(0.052, 0.007, 0.034, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.72, 0.85, 0.52)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.46)
+shadow_size = 28
+shadow_offset = Vector2(0, 12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_item"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.7, 0.83, 0.22)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_item_hover"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.28, 0.03, 0.14, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.76, 0.87, 0.34)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_item_pressed"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.4, 0.04, 0.2, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84, 0.92, 0.56)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_item_disabled"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.035, 0.005, 0.022, 0.45)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8, 0.62, 0.72, 0.08)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_status"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.045, 0.006, 0.03, 0.9)
+border_width_left = 3
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.43, 0.65, 0.58)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 18
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_upgrade"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.06, 0.008, 0.038, 0.97)
+border_width_left = 4
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.63, 0.79, 0.74)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.36)
+shadow_size = 20
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_bg"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.25, 0.025, 0.13, 0.82)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_fill"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.95, 0.39, 0.63, 0.96)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.052, 0.007, 0.034, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.74, 0.87, 0.48)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.32)
+shadow_size = 18
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_portal_glow"]
+blend_mode = 1
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="TopLeft" type="PanelContainer" parent="Root"]
+layout_mode = 1
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 436.0
+offset_bottom = 174.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_glass")
+
+[node name="Content" type="VBoxContainer" parent="Root/TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Header" type="HBoxContainer" parent="Root/TopLeft/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/TopLeft/Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.88, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 22
+text = "R E S O U R C E S"
+
+[node name="Spacer" type="Control" parent="Root/TopLeft/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="NightValue" type="Label" parent="Root/TopLeft/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.84, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 22
+text = "NIGHT 001"
+
+[node name="Stats" type="HBoxContainer" parent="Root/TopLeft/Content"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SoulsItem" type="HBoxContainer" parent="Root/TopLeft/Content/Stats"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="Icon" type="TextureRect" parent="Root/TopLeft/Content/Stats/SoulsItem"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+modulate = Color(1, 0.76, 0.88, 0.9)
+texture = ExtResource("9_people")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Labels" type="VBoxContainer" parent="Root/TopLeft/Content/Stats/SoulsItem"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="Root/TopLeft/Content/Stats/SoulsItem/Labels"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.78, 0.87, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 21
+text = "SOULS"
+
+[node name="SoulsValue" type="Label" parent="Root/TopLeft/Content/Stats/SoulsItem/Labels"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.94, 1)
+theme_override_fonts/font = ExtResource("6_cinzel_bold")
+theme_override_font_sizes/font_size = 38
+text = "3"
+
+[node name="Divider" type="ColorRect" parent="Root/TopLeft/Content/Stats"]
+custom_minimum_size = Vector2(1, 46)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.96, 0.69, 0.81, 0.16)
+
+[node name="HallsItem" type="HBoxContainer" parent="Root/TopLeft/Content/Stats"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="Icon" type="TextureRect" parent="Root/TopLeft/Content/Stats/HallsItem"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+modulate = Color(1, 0.76, 0.88, 0.9)
+texture = ExtResource("12_home")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Labels" type="VBoxContainer" parent="Root/TopLeft/Content/Stats/HallsItem"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="Root/TopLeft/Content/Stats/HallsItem/Labels"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.78, 0.87, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 21
+text = "HALLS"
+
+[node name="HallsValue" type="Label" parent="Root/TopLeft/Content/Stats/HallsItem/Labels"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.94, 1)
+theme_override_fonts/font = ExtResource("6_cinzel_bold")
+theme_override_font_sizes/font_size = 38
+text = "3 / 3"
+
+[node name="EmblemPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 16.0
+offset_right = 200.0
+offset_bottom = 176.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_emblem")
+
+[node name="Emblem" parent="Root/EmblemPanel" instance=ExtResource("15_emblem")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CityStatus" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -388.0
+offset_right = 456.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_status")
+
+[node name="Content" type="VBoxContainer" parent="Root/CityStatus"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Root/CityStatus/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/CityStatus/Content/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.88, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 21
+text = "C I T Y   S T A T U S"
+
+[node name="Spacer" type="Control" parent="Root/CityStatus/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Root/CityStatus/Content/Header"]
+custom_minimum_size = Vector2(13, 13)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+modulate = Color(1, 0.68, 0.83, 0.64)
+texture = ExtResource("10_sparkle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AgeValue" type="Label" parent="Root/CityStatus/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.87, 0.93, 1)
+theme_override_fonts/font = ExtResource("6_cinzel_bold")
+theme_override_font_sizes/font_size = 32
+text = "A HAMLET"
+
+[node name="GrowthHeader" type="HBoxContainer" parent="Root/CityStatus/Content"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/CityStatus/Content/GrowthHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.78, 0.87, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 21
+text = "CITY GROWTH"
+
+[node name="Spacer" type="Control" parent="Root/CityStatus/Content/GrowthHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="GrowthPercent" type="Label" parent="Root/CityStatus/Content/GrowthHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.92, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 22
+text = "100%"
+
+[node name="GrowthBar" type="ProgressBar" parent="Root/CityStatus/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_progress_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_progress_fill")
+value = 100.0
+show_percentage = false
+
+[node name="NextLabel" type="Label" parent="Root/CityStatus/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.89, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 22
+text = "THE SKYLINE IS COMPLETE"
+
+[node name="RaiseButton" type="Button" parent="Root/CityStatus/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.94, 1)
+theme_override_colors/font_disabled_color = Color(0.82, 0.7, 0.77, 0.7)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_menu_item_disabled")
+text = "CITY COMPLETE"
+
+[node name="Hint" type="Label" parent="Root/CityStatus/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.8, 0.88, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 22
+text = "Click a building to upgrade\nMiddle mouse to pan · Wheel to zoom"
+autowrap_mode = 3
+
+[node name="UpgradeBox" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -576.0
+offset_right = 456.0
+offset_bottom = -400.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_upgrade")
+
+[node name="Content" type="HBoxContainer" parent="Root/UpgradeBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Root/UpgradeBox/Content"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+modulate = Color(1, 0.74, 0.87, 0.92)
+texture = ExtResource("10_sparkle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Root/UpgradeBox/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Overline" type="Label" parent="Root/UpgradeBox/Content/Text"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.79, 0.89, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 21
+text = "C I V I C   W O R K S"
+
+[node name="UpgradeTitle" type="Label" parent="Root/UpgradeBox/Content/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.93, 1)
+theme_override_fonts/font = ExtResource("6_cinzel_bold")
+theme_override_font_sizes/font_size = 29
+text = "HOUSING UPGRADED"
+
+[node name="UpgradeBody" type="Label" parent="Root/UpgradeBox/Content/Text"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.85, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 25
+text = "Level 1 · The town grows taller."
+autowrap_mode = 3
+
+[node name="PortalGroup" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -224.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PortalCaption" type="Label" parent="Root/PortalGroup"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 26.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.92, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 22
+text = "T H E   R I F T"
+horizontal_alignment = 1
+
+[node name="PortalButton" type="TextureButton" parent="Root/PortalGroup"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 28.0
+offset_top = 34.0
+offset_right = 132.0
+offset_bottom = 138.0
+mouse_default_cursor_shape = 2
+tooltip_text = "Open the rift"
+texture_normal = ExtResource("13_portal")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("14_portal")
+
+[node name="Halo" type="TextureRect" parent="Root/PortalGroup/PortalButton"]
+modulate = Color(1, 0.55, 0.76, 0.24)
+material = SubResource("CanvasItemMaterial_portal_glow")
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_portal")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PortalHint" type="Label" parent="Root/PortalGroup"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 148.0
+offset_bottom = 172.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.79, 0.87, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 21
+text = "O P E N"
+horizontal_alignment = 1
+
+[node name="Toast" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -132.0
+offset_right = 320.0
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+
+[node name="ToastMessage" type="Label" parent="Root/Toast"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 24
+text = "A single hearth burns in the dark."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="MenuDismiss" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuButton" type="Button" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -216.0
+offset_top = 24.0
+offset_right = -28.0
+offset_bottom = 92.0
+grow_horizontal = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.99, 0.87, 0.93, 1)
+theme_override_colors/icon_normal_color = Color(0.98, 0.78, 0.88, 0.9)
+theme_override_colors/icon_hover_color = Color(1, 0.92, 0.96, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("6_cinzel_bold")
+theme_override_font_sizes/font_size = 27
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_menu_item_disabled")
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 22
+text = "MENU"
+icon = ExtResource("16_menu")
+expand_icon = true
+
+[node name="NightRow" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -320.0
+offset_top = 100.0
+offset_right = -28.0
+offset_bottom = 128.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 7
+alignment = 2
+
+[node name="Moon" type="Control" parent="Root/NightRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("8_moon")
+
+[node name="NightLabel" type="Label" parent="Root/NightRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.84, 0.91, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 21
+text = "NIGHT 001 · LUNARIS"
+
+[node name="MenuPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -428.0
+offset_top = 138.0
+offset_right = -28.0
+offset_bottom = 664.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_panel")
+
+[node name="Content" type="VBoxContainer" parent="Root/MenuPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Root/MenuPanel/Content"]
+layout_mode = 2
+
+[node name="Title" type="VBoxContainer" parent="Root/MenuPanel/Content/Header"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="Overline" type="Label" parent="Root/MenuPanel/Content/Header/Title"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.88, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 21
+text = "C I T Y   M E N U"
+
+[node name="MenuTitle" type="Label" parent="Root/MenuPanel/Content/Header/Title"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.99, 0.88, 0.94, 1)
+theme_override_fonts/font = ExtResource("6_cinzel_bold")
+theme_override_font_sizes/font_size = 34
+text = "Vespera"
+
+[node name="Spacer" type="Control" parent="Root/MenuPanel/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="MenuCloseButton" type="Button" parent="Root/MenuPanel/Content/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.93, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_item")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_item_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_item_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_menu_item_disabled")
+text = "×"
+
+[node name="Divider" type="ColorRect" parent="Root/MenuPanel/Content"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.97, 0.71, 0.84, 0.15)
+
+[node name="PeopleButton" type="Button" parent="Root/MenuPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.95, 1)
+theme_override_colors/icon_normal_color = Color(0.98, 0.77, 0.88, 0.86)
+theme_override_colors/icon_hover_color = Color(1, 0.92, 0.96, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_item")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_item_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_item_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_menu_item_disabled")
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 22
+text = "THE FEW"
+icon = ExtResource("9_people")
+alignment = 0
+expand_icon = true
+
+[node name="SparkleButton" type="Button" parent="Root/MenuPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.95, 1)
+theme_override_colors/icon_normal_color = Color(0.98, 0.77, 0.88, 0.86)
+theme_override_colors/icon_hover_color = Color(1, 0.92, 0.96, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_item")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_item_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_item_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_menu_item_disabled")
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 22
+text = "RAISE A HALL"
+icon = ExtResource("10_sparkle")
+alignment = 0
+expand_icon = true
+
+[node name="BriefcaseButton" type="Button" parent="Root/MenuPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.95, 1)
+theme_override_colors/icon_normal_color = Color(0.98, 0.77, 0.88, 0.86)
+theme_override_colors/icon_hover_color = Color(1, 0.92, 0.96, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_item")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_item_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_item_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_menu_item_disabled")
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 22
+text = "CITY LEDGER"
+icon = ExtResource("11_briefcase")
+alignment = 0
+expand_icon = true
+
+[node name="PortalMenuButton" type="Button" parent="Root/MenuPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.95, 1)
+theme_override_colors/icon_normal_color = Color(0.98, 0.77, 0.88, 0.86)
+theme_override_colors/icon_hover_color = Color(1, 0.92, 0.96, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_item")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_item_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_item_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_menu_item_disabled")
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 22
+text = "THE RIFT"
+icon = ExtResource("17_rift")
+alignment = 0
+expand_icon = true
+
+[node name="Divider2" type="ColorRect" parent="Root/MenuPanel/Content"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.97, 0.71, 0.84, 0.15)
+
+[node name="HomeButton" type="Button" parent="Root/MenuPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.89, 1)
+theme_override_colors/icon_normal_color = Color(0.93, 0.7, 0.81, 0.74)
+theme_override_colors/icon_hover_color = Color(1, 0.92, 0.96, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_item")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_item_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_item_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_menu_item_disabled")
+theme_override_constants/h_separation = 12
+theme_override_constants/icon_max_width = 20
+text = "RETURN TO FIRST NIGHT"
+icon = ExtResource("12_home")
+alignment = 0
+expand_icon = true
+
+[node name="ResumeButton" type="Button" parent="Root/MenuPanel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.93, 0.94)
+theme_override_colors/icon_normal_color = Color(0.98, 0.77, 0.88, 0.86)
+theme_override_colors/icon_hover_color = Color(1, 0.92, 0.96, 1)
+theme_override_colors/icon_pressed_color = Color(1, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_menu_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_menu_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_menu_button_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_menu_item_disabled")
+theme_override_constants/h_separation = 10
+theme_override_constants/icon_max_width = 18
+text = "BACK TO THE CITY"
+icon = ExtResource("16_menu")
+expand_icon = true
+
+[node name="ToastTimer" type="Timer" parent="Root"]
+unique_name_in_owner = true
+wait_time = 3.8
+one_shot = true
+
+[node name="Modal" parent="Root" instance=ExtResource("7_modal")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

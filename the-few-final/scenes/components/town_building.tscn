@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/town_building.gd" id="1_script"]
+[ext_resource type="Shader" path="res://scripts/town_windows.gdshader" id="2_windows"]
+[ext_resource type="Shader" path="res://scripts/silhouette_body.gdshader" id="3_silhouette"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_windows"]
+resource_local_to_scene = true
+shader = ExtResource("2_windows")
+shader_parameter/window_area_px = Vector2(106, 106)
+shader_parameter/texture_px = Vector2(3131, 393)
+shader_parameter/window_scale = 0.5
+shader_parameter/source_x = 0.0
+shader_parameter/source_y = 0.0
+shader_parameter/flip_h = false
+shader_parameter/flip_v = false
+shader_parameter/tint = Color(1, 1, 1, 0.9)
+shader_parameter/mask_enabled = false
+shader_parameter/mask_cutoff = 0.3
+shader_parameter/roof_ratio = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_silhouette"]
+resource_local_to_scene = true
+shader = ExtResource("3_silhouette")
+shader_parameter/tint = Color(0.03, 0.006, 0.02, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+resource_local_to_scene = true
+size = Vector2(120, 120)
+
+[node name="TownBuilding" type="Node2D" groups=["city_buildings"]]
+script = ExtResource("1_script")
+
+[node name="BodySilhouette" type="Sprite2D" parent="."]
+visible = false
+centered = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_silhouette")
+
+[node name="WindowMask" type="Control" parent="."]
+offset_right = 106.0
+offset_bottom = 106.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Windows" type="ColorRect" parent="WindowMask"]
+material = SubResource("ShaderMaterial_windows")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="ClickArea" type="Area2D" parent="."]
+input_pickable = true
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_body")

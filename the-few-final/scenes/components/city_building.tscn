@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/city_building.gd" id="1_script"]
+[ext_resource type="Shader" path="res://scripts/window_lighting.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_windows"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/facade_size = Vector2(100, 200)
+shader_parameter/cell_size = Vector2(9, 8)
+shader_parameter/cell_margin = Vector2(1.55, 1.55)
+shader_parameter/lit_ratio = 0.4
+shader_parameter/base_alpha = 0.88
+shader_parameter/seed = 0.0
+shader_parameter/window_color = Color(0.953, 0.604, 0.749, 1)
+shader_parameter/hot_color = Color(1, 0.894, 0.933, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+resource_local_to_scene = true
+size = Vector2(220, 360)
+
+[node name="CityBuilding" type="Node2D" groups=["city_buildings"]]
+script = ExtResource("1_script")
+
+[node name="Windows" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_windows")
+offset_right = 100.0
+offset_bottom = 200.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="ClickArea" type="Area2D" parent="."]
+input_pickable = true
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+position = Vector2(0, -180)
+shape = SubResource("RectangleShape2D_body")

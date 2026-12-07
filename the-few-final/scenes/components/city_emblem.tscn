@@ -1,0 +1,73 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/city_emblem.gd" id="1_script"]
+[ext_resource type="FontVariation" path="res://themes/cinzel_semibold.tres" id="2_cinzel_bold"]
+[ext_resource type="FontVariation" path="res://themes/cinzel_medium.tres" id="3_cinzel"]
+[ext_resource type="FontVariation" path="res://themes/manrope_semibold.tres" id="4_semibold"]
+
+[node name="CityEmblem" type="Control"]
+custom_minimum_size = Vector2(380, 150)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="EmblemTexture" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -57.0
+offset_right = 25.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Monogram" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 67.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.99, 0.84, 0.92, 0.96)
+theme_override_fonts/font = ExtResource("2_cinzel_bold")
+theme_override_font_sizes/font_size = 40
+text = "V"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CityName" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 80.0
+offset_bottom = 120.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.99, 0.89, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_cinzel_bold")
+theme_override_font_sizes/font_size = 34
+text = "VESPERA"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 120.0
+offset_bottom = 146.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.8, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_semibold")
+theme_override_font_sizes/font_size = 20
+text = "T H E   L A S T   H A V E N"
+horizontal_alignment = 1

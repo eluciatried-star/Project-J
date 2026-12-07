@@ -1,0 +1,178 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Main Background.png" id="1_sky"]
+[ext_resource type="Script" path="res://scripts/city_simulation.gd" id="2_simulation"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/components/town_building.tscn" id="4_town_building"]
+[ext_resource type="Script" path="res://scripts/camera_controller.gd" id="5_camera"]
+[ext_resource type="Texture2D" path="res://assets/building assets/base medium building.png" id="6_silhouette"]
+
+[sub_resource type="Gradient" id="Gradient_vignette"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.02, 0, 0.012, 0.04, 0.015, 0, 0.01, 0.62)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vignette"]
+gradient = SubResource("Gradient_vignette")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.48)
+fill_to = Vector2(1, 1)
+
+[node name="Main" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+zoom = Vector2(1, 1)
+script = ExtResource("5_camera")
+
+[node name="SkyLayer" type="CanvasLayer" parent="."]
+layer = -20
+
+[node name="Sky" type="TextureRect" parent="SkyLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="City" type="Node2D" parent="."]
+
+[node name="FarCity" type="Node2D" parent="City"]
+z_index = -30
+
+[node name="MidCity" type="Node2D" parent="City"]
+z_index = -20
+
+[node name="HousingBackdrop1" parent="City/MidCity" instance=ExtResource("4_town_building")]
+position = Vector2(688, 1092)
+display_name = "Housing"
+growth_stage = 1
+district = 1
+population = 0
+building_role = 3
+clickable = false
+building_size = Vector2(62, 60)
+size_variance = 0.9
+body_color = Color(0.45, 0.04, 0.23, 1)
+window_seed = 2211
+window_alpha = 0.68
+
+[node name="HousingBackdrop2" parent="City/MidCity" instance=ExtResource("4_town_building")]
+position = Vector2(804, 1090)
+display_name = "Housing"
+growth_stage = 2
+district = 1
+population = 0
+building_role = 3
+clickable = false
+building_size = Vector2(80, 74)
+size_variance = 1.12
+body_color = Color(0.5, 0.05, 0.27, 1)
+silhouette_texture = ExtResource("6_silhouette")
+silhouette_flip_h = true
+window_seed = 7711
+window_alpha = 0.68
+
+[node name="HousingBackdrop3" parent="City/MidCity" instance=ExtResource("4_town_building")]
+position = Vector2(1116, 1092)
+display_name = "Housing"
+growth_stage = 3
+district = 1
+population = 0
+building_role = 3
+clickable = false
+building_size = Vector2(70, 66)
+size_variance = 1.03
+width_variance = 1.08
+body_color = Color(0.38, 0.02, 0.19, 1)
+window_seed = 4177
+window_alpha = 0.68
+
+[node name="ForegroundCity" type="Node2D" parent="City"]
+z_index = -10
+
+[node name="MiddleHouse" parent="City/ForegroundCity" instance=ExtResource("4_town_building")]
+position = Vector2(960, 1090)
+display_name = "House 1"
+growth_stage = 1
+population = 1
+building_role = 0
+building_size = Vector2(140, 130)
+body_color = Color(0.16, 0.025, 0.095, 1)
+window_seed = 5123
+
+[node name="LeftHouse" parent="City/ForegroundCity" instance=ExtResource("4_town_building")]
+position = Vector2(886, 1094)
+display_name = "Housing"
+growth_stage = 2
+population = 1
+building_role = 2
+building_size = Vector2(104, 104)
+body_color = Color(0.03, 0.006, 0.02, 1)
+window_seed = 1847
+
+[node name="RightHouse" parent="City/ForegroundCity" instance=ExtResource("4_town_building")]
+position = Vector2(1032, 1092)
+display_name = "House 3"
+growth_stage = 3
+population = 1
+building_role = 1
+building_size = Vector2(96, 96)
+body_color = Color(0.03, 0.006, 0.02, 1)
+window_seed = 9421
+
+[node name="MainUnlock1" parent="City/ForegroundCity" instance=ExtResource("4_town_building")]
+position = Vector2(1130, 1092)
+display_name = "Main"
+growth_stage = 1
+population = 0
+building_role = 4
+building_size = Vector2(86, 92)
+body_color = Color(0.03, 0.006, 0.02, 1)
+window_seed = 6101
+
+[node name="MainUnlock2" parent="City/ForegroundCity" instance=ExtResource("4_town_building")]
+position = Vector2(780, 1094)
+display_name = "Main"
+growth_stage = 2
+population = 0
+building_role = 4
+building_size = Vector2(82, 88)
+body_color = Color(0.03, 0.006, 0.02, 1)
+window_seed = 3103
+
+[node name="MainUnlock3" parent="City/ForegroundCity" instance=ExtResource("4_town_building")]
+position = Vector2(1208, 1088)
+display_name = "Main"
+growth_stage = 3
+population = 0
+building_role = 4
+building_size = Vector2(74, 104)
+body_color = Color(0.03, 0.006, 0.02, 1)
+window_seed = 8807
+
+[node name="Simulation" type="Node" parent="." groups=["city_simulation"]]
+script = ExtResource("2_simulation")
+starting_buildings = 3
+base_population = 0
+
+[node name="AtmosphereLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Vignette" type="TextureRect" parent="AtmosphereLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_vignette")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
